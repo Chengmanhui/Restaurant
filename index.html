@@ -74,6 +74,38 @@
 .staff-formal-active .formal-total{margin-top:18px}
 @media(max-width:760px){.staff-formal-active .formal-menu{padding:64px 17px 36px}.staff-formal-row{grid-template-columns:minmax(0,1fr);gap:5px}.inline-dish-details{grid-template-columns:75px 95px minmax(70px,1fr)}.editable-dishes{gap:1px}}
 @media print{.staff-formal-row,.editable-dishes,.inline-heading{display:none!important}}
+
+/* V13: drag-and-drop in the parchment editor; customer print remains clean. */
+.inline-name-line{display:flex;gap:9px;align-items:center;min-width:0}
+.drag-handle{flex:none;display:grid;place-items:center;width:28px;height:35px;color:#947038;background:#fff7df;border:1px dashed #bd9d65;border-radius:4px;cursor:grab;touch-action:none;user-select:none;font-size:22px;line-height:1}
+.drag-handle:active{cursor:grabbing}.drag-handle:focus-visible{outline:2px solid #1f4e40;outline-offset:2px}
+.staff-formal-row.is-dragging{opacity:.45}.staff-formal-row.drop-target{outline:2px dashed #b99032;outline-offset:4px;background:#fff2c3a6}
+.row-tools{padding-left:36px;flex-wrap:wrap}.row-tools button{font-size:12px;padding:3px 5px}
+@media(max-width:760px){.row-tools{padding-left:33px}.inline-name-line{gap:5px}.drag-handle{width:27px}}
+/* Only the dedicated guest-facing print clone is printed. Dimensions leave a safe
+   2mm clearance so the browser never flows a 297mm box onto a second page. */
+@page{size:A4 portrait;margin:0}
+@media print{
+ html,body{width:210mm!important;height:297mm!important;min-height:0!important;max-height:297mm!important;overflow:hidden!important;margin:0!important;padding:0!important;background:white!important;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+ body>.app,body>dialog,body>.toast{display:none!important}
+ body>.print-clone{position:fixed!important;inset:0 auto auto 0!important;display:block!important;visibility:visible!important;width:210mm!important;height:295mm!important;min-height:0!important;max-height:295mm!important;overflow:hidden!important;margin:0!important;padding:0!important;transform:none!important}
+ body>.print-clone *{visibility:visible!important}
+ body>.print-clone .formal-menu{box-sizing:border-box!important;position:relative!important;display:block!important;width:210mm!important;height:295mm!important;min-height:295mm!important;max-height:295mm!important;overflow:hidden!important;margin:0!important;padding:18mm 19mm 14mm!important;border:1.35mm double #b99032!important;background:#fffce1!important;box-shadow:none!important;break-inside:avoid!important;break-after:avoid!important;page-break-after:avoid!important}
+ body>.print-clone .formal-menu:before{inset:4mm!important}
+ body>.print-clone .formal-content{height:100%!important;display:flex!important;flex-direction:column!important;justify-content:center!important}
+ body>.print-clone .corner{width:20mm!important;height:20mm!important}
+ body>.print-clone .corner.tl{top:4mm!important;left:4mm!important}body>.print-clone .corner.tr{top:4mm!important;right:4mm!important}body>.print-clone .corner.br{bottom:4mm!important;right:4mm!important}body>.print-clone .corner.bl{bottom:4mm!important;left:4mm!important}
+ body>.print-clone .formal-recipient{margin:1mm 0 6mm!important;font-size:19pt!important}
+ body>.print-clone .formal-date{margin:0 0 5mm!important;font-size:21pt!important}
+ body>.print-clone .formal-title{font-size:19pt!important;margin:0 0 4mm!important}
+ body>.print-clone .formal-dishes{display:flex!important;flex-direction:column!important;gap:var(--print-gap,2.4mm)!important;margin:4mm auto 6mm!important;align-items:center!important}
+ body>.print-clone .formal-dish{font-size:var(--print-dish-size,17pt)!important;line-height:1.38!important;letter-spacing:var(--print-letter-spacing,.13em)!important;overflow-wrap:anywhere!important}
+ body>.print-clone .formal-total{font-size:17pt!important;margin:6mm 0 2mm!important}
+ body>.print-clone .formal-note{font-size:14pt!important;line-height:1.5!important;margin:0 0 3mm!important}
+ body>.print-clone .formal-contact{margin:6mm auto 0!important;padding-top:3mm!important;font-size:9pt!important;line-height:1.4!important}
+ body>.print-clone .formal-contact b{font-size:9pt!important}
+ body>.print-clone .formal-watermark{font-size:100px!important}
+}
 </style>
 </head>
 <body><div class="app">
@@ -161,6 +193,21 @@ function budgetSnapshot(m){return [Number($('budget').value)||0,Math.round(subto
 function overAlertLimit(m){return budgetAlertLimit()>0&&subtotal(m)>budgetAlertLimit()+0.005}
 function alertIgnored(m,i){return ignoredBudgetAlerts[i]===budgetSnapshot(m)}
 function coreSorted(a){const core=a.filter(x=>x.section==='核心');return [...a.filter(x=>x.section==='前菜'),...core.filter(x=>getD(x)?.category!=='單尾'),...core.filter(x=>getD(x)?.category==='單尾'),...a.filter(x=>x.section==='甜品')]}
+// Staff may reorder within a course. The final staple remains the last core course.
+function reorderDish(from,to){
+ if(view!=='staff'||!Number.isInteger(from)||!Number.isInteger(to)||from===to||!menu[from]||!menu[to])return false;
+ const moving=menu[from],target=menu[to];
+ if(moving.section!==target.section){showToast('請在同一部分內調整次序（前菜／核心／甜品）。');return false;}
+ if(moving.section==='核心'&&(getD(moving)?.category==='單尾'||getD(target)?.category==='單尾')){showToast('單尾必須保留在核心菜式最後一項。');return false;}
+ menu.splice(from,1);menu.splice(to,0,moving);
+ menus[activeOption]=menu;
+ render();showToast('已更新此方案的菜式先後次序。');return true;
+}
+function adjacentMove(i,direction){
+ const item=menu[i];if(!item)return;
+ const n=i+direction;if(n<0||n>=menu.length||menu[n].section!==item.section){showToast('已經到達這個部分的最前／最後。');return;}
+ reorderDish(i,n);
+}
 function normalizeMenu(){menu=coreSorted(menu);menus[activeOption]=menu}
 function renderPreferences(){const labels=['無偏好','喜歡 ✓','不喜歡 ✕'];$('preferences').innerHTML=PREFERENCE_CATEGORIES.map(c=>`<button type="button" class="pref ${preferences[c]===1?'like':preferences[c]===-1?'dislike':''}" data-pref="${c}" aria-pressed="${preferences[c]!==0}"><b>${c}</b><span class="prefstate">${preferences[c]===1?'喜歡 ✓':preferences[c]===-1?'不喜歡 ✕':'無偏好'}</span></button>`).join('');const like=PREFERENCE_CATEGORIES.filter(k=>preferences[k]===1),no=PREFERENCE_CATEGORIES.filter(k=>preferences[k]===-1);$('prefsummary').textContent=(like.length?'喜歡：'+like.join('、')+'　':'')+(no.length?'不喜歡：'+no.join('、'):'尚未設定不喜歡的類別')}
 function menuCheck(a){const core=a.filter(x=>x.section==='核心'),ds=core.map(getD).filter(Boolean),issues=[];if(core.length%2)issues.push('核心菜式數量必須為雙數，目前 '+core.length+' 款。');if(preferences['雞']!==-1&&!ds.some(isChicken))issues.push('核心菜式缺少雞類（客人未排除雞）。');if(preferences['魚']!==-1&&!ds.some(isFish))issues.push('核心菜式缺少魚類（杉斑／東星斑／老虎斑等）。');if(!ds.some(d=>d.category==='單尾'))issues.push('核心菜式缺少單尾（飯／麵／米粉／河粉）。');if(core.some((x,i)=>getD(x)?.category==='單尾'&&i!==core.length-1))issues.push('單尾必須是核心菜式最後一項，且只有一款。');if(core.filter(x=>getD(x)?.category==='單尾').length!==1)issues.push('核心應只有一款單尾。');const wrong=a.filter(x=>getD(x)&&disliked(getD(x))&&x.section!=='前菜');if(wrong.length)issues.push('包含客人不喜歡的食物：'+wrong.map(x=>getD(x).name).join('、'));const all=core.map(getD).filter(Boolean),found=[];for(let i=0;i<all.length;i++)for(let j=i+1;j<all.length;j++)if(collision(all[i],all[j]))found.push(all[i].name+' × '+all[j].name);if(found.length)issues.push('核心食材／烹調撞款：'+found.slice(0,3).join('；')+'。');if(!a.some(x=>getD(x)?.name===starterDish().name&&x.section==='前菜'))issues.push('前菜未包含預設「'+starterDish().name+'」。');if(!a.some(x=>x.section==='甜品'))issues.push('尚未加入贈送甜品。');if(a.some(x=>getD(x)&&isFish(getD(x))&&x.quantity<=0))issues.push('整魚重量必須大於 0 兩。');return issues}
@@ -183,8 +230,8 @@ function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':
 function formalDishesMarkup(editable){
  return menu.map((item,i)=>{const d=getD(item);if(!d)return '';if(!editable)return `<div class="formal-dish">${escapeHtml(d.name)}</div>`;
  const isDessert=item.section==='甜品',f=isFish(d),total=getAmount(item);
- return `<div class="formal-dish staff-formal-row" data-row="${i}">
-  <div class="staff-name-group"><input class="inline-dish-name" aria-label="菜式名稱" title="直接修改菜式名稱" data-key="name" data-index="${i}" value="${escapeHtml(d.name)}"><div class="row-tools"><button type="button" data-replace="${i}" title="從菜式庫更換或自訂">換菜</button><button type="button" data-remove="${i}" title="刪除此菜">刪除</button></div></div>
+ return `<div class="formal-dish staff-formal-row" data-row="${i}" data-section="${item.section}">
+  <div class="staff-name-group"><div class="inline-name-line"><span class="drag-handle" draggable="true" data-drag="${i}" tabindex="0" role="button" aria-label="拖動${escapeHtml(d.name)}調整順序" title="按住拖動菜式次序">⠿</span><input class="inline-dish-name" aria-label="菜式名稱" title="直接修改菜式名稱" data-key="name" data-index="${i}" value="${escapeHtml(d.name)}"></div><div class="row-tools"><button type="button" data-move="-1" data-row-index="${i}" title="上移一道">↑ 上移</button><button type="button" data-move="1" data-row-index="${i}" title="下移一道">↓ 下移</button><button type="button" data-replace="${i}" title="從菜式庫更換或自訂">換菜</button><button type="button" data-remove="${i}" title="刪除此菜">刪除</button></div></div>
   <div class="inline-dish-details"><label>數量 <input aria-label="${escapeHtml(d.name)} 數量" type="number" min="1" step="1" inputmode="numeric" data-key="quantity" data-index="${i}" value="${item.quantity}"></label><label>單價 HK$ <input aria-label="${escapeHtml(d.name)} 單價" type="number" min="0" step="0.01" data-key="price" data-index="${i}" value="${item.price}" ${isDessert?'disabled':''}></label><label class="line-total">小計<strong>${money(total)}</strong></label><div class="inline-spec"><span>${f?'整魚重量（兩） · ':'份量'} </span><input aria-label="份量規格" data-key="spec" data-index="${i}" value="${escapeHtml(item.spec)}"><span class="unit-help">${escapeHtml(d.unit)}${item.multiplier!==1?' · '+item.multiplier+'×':''}</span>${['例','煲','碟'].includes(d.unit)&&!isDessert?`<label>倍率 <input type="number" min="0.5" step="0.5" data-key="multiplier" data-index="${i}" value="${item.multiplier}"></label>`:''}</div></div>
  </div>`}).join('');
 }
@@ -202,6 +249,14 @@ function renderFormal(){
  clone.querySelector('#formalDishes').classList.remove('editable-dishes');clone.querySelector('#formalDishes').innerHTML=formalDishesMarkup(false);
  clone.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));
  $('printClone').innerHTML=clone.innerHTML;
+ // Adaptive typography for dense banquets. Print is kept inside one A4 sheet.
+ const rows=menu.length,longest=Math.max(0,...menu.map(x=>(getD(x)?.name||'').length));
+ const density=Math.max(0,rows-11)+Math.max(0,(longest-18)/6);
+ const size=Math.max(9.5,17-density*0.65);
+ const gap=Math.max(0.55,2.4-density*0.16);
+ $('printClone').style.setProperty('--print-dish-size',size+'pt');
+ $('printClone').style.setProperty('--print-gap',gap+'mm');
+ $('printClone').style.setProperty('--print-letter-spacing',rows>16?'.06em':'.13em');
 }
 function switchOption(n){if(!Number.isInteger(n)||n<0||n>2)return;menus[activeOption]=menu;activeOption=n;menu=menus[n]||[];render()}
 function renderOptions(){
@@ -266,9 +321,40 @@ $('formalOuter').addEventListener('change',e=>{
 });
 $('formalOuter').addEventListener('click',e=>{
  if(view!=='staff')return;
+ const move=e.target.closest('[data-move]');if(move){adjacentMove(Number(move.dataset.rowIndex),Number(move.dataset.move));return;}
  const replace=e.target.closest('[data-replace]');if(replace){replaceIndex=Number(replace.dataset.replace);const old=menu[replaceIndex];if(!old)return;
   $('dishDialogTitle').textContent='更換菜式 · '+getD(old).name;$('addSection').value=old.section;$('addSection').disabled=true;$('dishSearch').value='';resetCustomForm(old);setDishEntryMode('database');catalog();$('dishDialog').showModal();return;}
  const remove=e.target.closest('[data-remove]');if(remove){const idx=Number(remove.dataset.remove);if(!menu[idx])return;menu.splice(idx,1);normalizeMenu();render();showToast('已刪除菜式，請檢查菜單配搭。')}
+});
+// Native HTML drag-and-drop handle, plus up/down controls for touch and keyboard users.
+let dragFrom=null;
+$('formalOuter').addEventListener('dragstart',e=>{
+ const handle=e.target.closest('[data-drag]');
+ if(view!=='staff'||!handle){e.preventDefault();return;}
+ dragFrom=Number(handle.dataset.drag);
+ e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',String(dragFrom));
+ handle.closest('[data-row]').classList.add('is-dragging');
+});
+$('formalOuter').addEventListener('dragover',e=>{
+ const row=e.target.closest('.staff-formal-row');
+ if(dragFrom===null||!row)return;
+ e.preventDefault();e.dataTransfer.dropEffect='move';
+ document.querySelectorAll('.staff-formal-row.drop-target').forEach(el=>el.classList.remove('drop-target'));
+ row.classList.add('drop-target');
+});
+$('formalOuter').addEventListener('drop',e=>{
+ const row=e.target.closest('.staff-formal-row');
+ if(dragFrom===null||!row)return;
+ e.preventDefault();const from=dragFrom;dragFrom=null;
+ document.querySelectorAll('.staff-formal-row').forEach(el=>el.classList.remove('is-dragging','drop-target'));
+ reorderDish(from,Number(row.dataset.row));
+});
+$('formalOuter').addEventListener('dragend',()=>{
+ dragFrom=null;document.querySelectorAll('.staff-formal-row').forEach(el=>el.classList.remove('is-dragging','drop-target'));
+});
+$('formalOuter').addEventListener('keydown',e=>{
+ const h=e.target.closest('[data-drag]');if(!h||view!=='staff'||!e.altKey||!['ArrowUp','ArrowDown'].includes(e.key))return;
+ e.preventDefault();adjacentMove(Number(h.dataset.drag),e.key==='ArrowUp'?-1:1);
 });
 $('menulist').addEventListener('change',e=>{const input=e.target,key=input.dataset.key,i=Number(input.dataset.index);if(!key||!menu[i])return;if(key==='price'||key==='quantity'||key==='multiplier'){let v=Number(input.value);if(!Number.isFinite(v)||(key==='price'?v<0:key==='quantity'?!Number.isInteger(v)||v<1:v<0.5)){showToast(key==='quantity'?'數量必須是大於零的整數（魚重以整數兩計算）。':'請輸入有效的單價或份量倍率。');render();return}menu[i][key]=v}else menu[i].spec=input.value.trim()||defaultSpec(getD(menu[i]));render()});
 function setDishEntryMode(mode){const custom=mode==='custom';$('customEntry').hidden=!custom;$('databaseEntry').hidden=custom;$('databaseTab').classList.toggle('active',!custom);$('customTab').classList.toggle('active',custom);$('customError').textContent='';}
