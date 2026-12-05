@@ -138,6 +138,57 @@
    font-size:9pt!important;line-height:1.5!important}
  body>.print-clone .formal-contact b{font-size:9pt!important}
 }
+
+/* V15 — A4 print-safe parchment. The contact block and all four corner ornaments
+   live inside a 7mm hardware-printer safe zone; the contact never competes with
+   the dishes for flex height and cannot be silently clipped by overflow:hidden. */
+@page { size:A4 portrait; margin:0 }
+@media print {
+ html, body {width:210mm!important;height:297mm!important;overflow:hidden!important;margin:0!important;padding:0!important;background:#fff!important}
+ body>.print-clone {
+   position:fixed!important;left:7mm!important;top:7mm!important;right:auto!important;bottom:auto!important;
+   width:196mm!important;height:283mm!important;max-height:283mm!important;min-height:283mm!important;
+   overflow:visible!important;display:block!important;margin:0!important;padding:0!important;
+ }
+ body>.print-clone .formal-menu {
+   width:196mm!important;height:283mm!important;min-height:283mm!important;max-height:283mm!important;
+   padding:17mm 17mm 35mm!important;overflow:hidden!important;
+   border:1.2mm double #b99032!important;background:#fffce1!important;
+   box-sizing:border-box!important;
+ }
+ body>.print-clone .formal-menu:before {inset:3.2mm!important;border:0.45mm solid #b99032!important}
+ body>.print-clone .corner {width:17mm!important;height:17mm!important}
+ body>.print-clone .corner.tl {top:3.8mm!important;left:3.8mm!important}
+ body>.print-clone .corner.tr {top:3.8mm!important;right:3.8mm!important}
+ body>.print-clone .corner.bl {bottom:3.8mm!important;left:3.8mm!important}
+ body>.print-clone .corner.br {bottom:3.8mm!important;right:3.8mm!important}
+ body>.print-clone .formal-content {
+   height:100%!important;max-height:100%!important;min-height:0!important;
+   display:flex!important;flex-direction:column!important;justify-content:space-between!important;
+   position:static!important;z-index:auto!important;
+ }
+ body>.print-clone .formal-recipient{font-size:20pt!important;margin:0 0 2mm!important}
+ body>.print-clone .formal-date{font-size:21pt!important;margin:0 0 2mm!important}
+ body>.print-clone .formal-title{font-size:20pt!important;margin:0!important}
+ body>.print-clone .formal-dishes{
+   flex:1 1 auto!important;min-height:0!important;max-height:100%!important;
+   margin:2mm auto!important;gap:var(--print-gap,1.8mm)!important;
+   display:flex!important;justify-content:space-evenly!important;align-items:center!important;
+ }
+ body>.print-clone .formal-dish {font-size:var(--print-dish-size,18pt)!important;line-height:1.25!important}
+ body>.print-clone .formal-total{font-size:18pt!important;margin:1mm 0!important}
+ body>.print-clone .formal-note{font-size:15pt!important;margin:0!important;line-height:1.3!important}
+ body>.print-clone .formal-contact{
+   position:absolute!important;bottom:12mm!important;left:23mm!important;right:23mm!important;
+   width:auto!important;margin:0!important;padding:3mm 0 0!important;
+   border-top:0.3mm solid #b99032!important;
+   background:transparent!important;text-align:center!important;
+   font-size:10pt!important;line-height:1.65!important;letter-spacing:0!important;
+   z-index:3!important;color:#5e481f!important;
+ }
+ body>.print-clone .formal-contact b{font-size:10pt!important;display:block!important;margin-bottom:1mm!important}
+ body>.print-clone .formal-watermark{font-size:105px!important}
+}
 </style>
 </head>
 <body><div class="app">
