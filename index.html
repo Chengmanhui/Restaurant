@@ -195,7 +195,7 @@
 <header class="top"><div class="brand"><span class="seal">圃</span><div><strong>農圃飯店</strong><small>FARM HOUSE RESTAURANT · MENU STUDIO</small></div></div><div class="topright"><span>智能宴席菜單管理系統</span><span style="color:#c7aa78">◆</span></div></header>
 <main class="workspace"><div class="titleline"><div><h1>智能菜單工作台</h1><p class="sub">傳統粵菜美學 × 智能配菜邏輯 · 自動生成、校對與二次編輯</p></div><div class="status"><i class="dot"></i> 本機示範版本 · 無需連線</div></div>
 <div class="layout"><aside class="panel"><span class="eyebrow">01 / Banquet settings</span><h2>宴席設定</h2><p>輸入人數與參考預算，建立符合農圃配菜原則的宴席菜單。</p><div class="rule"></div><div class="field"><label for="guestnum">用餐人數</label><div class="stepper"><button id="decrease" aria-label="減少人數">−</button><input id="guestnum" class="guestinput" type="number" min="1" max="120" step="1" inputmode="numeric" value="7" aria-label="用餐人數（整數）"><button id="increase" aria-label="增加人數">+</button></div></div><p class="hint">只接受 1–120 的整數；每席最多 12 位。</p></div><div class="field"><label for="budget">客人參考總預算 (HK$)</label><div class="inputwrap"><span>HK$</span><input id="budget" type="number" min="0" step="100" value="5000" inputmode="numeric"></div><p class="hint">配菜目標約為客人所填預算的 110%（不含加一）；修改後按「一次生成三份菜單」套用。</p></div><div class="rule"></div><span class="eyebrow">02 / Food preferences</span><h2 style="font-size:17px">客人飲食喜好</h2><p>點選每個類別切換「無偏好 → 喜歡 → 不喜歡」。不喜歡的類別會在生成時排除；喜歡的類別會優先考慮。</p><div id="preferences" class="preference-grid" role="group" aria-label="喜歡與不喜歡的食物類別"></div><p id="prefsummary" class="prefsummary">目前未設定偏好</p><div class="target"><span id="targetlabel">演算法目標總額 · 客人預算 × 110%</span><strong id="target">HK$5,500</strong><small id="targetdesc">7 位客人 · 以原始菜價按份量計算</small></div><button class="btn primary wide" id="generate">✧　一次生成三份菜單</button><div class="rule"></div><span class="eyebrow">03 / Guest printed menu</span><h2 style="font-size:17px">正式菜譜資料</h2><div class="event-settings"><div class="field"><label for="guestName">客人稱呼／宴席名稱</label><input class="event-input" id="guestName" type="text" value="貴賓" maxlength="60" placeholder="例如：何小姐 農圃"></div><div class="field"><label for="eventDate">宴席日期</label><input class="event-input" id="eventDate" type="date"></div><p class="hint">客人預覽與 A4 列印會顯示以上資料。</p></div><div class="rule"></div><span class="eyebrow">04 / Rules</span><h2 style="font-size:17px">配菜原則</h2><p class="legend"><b>✓</b> 前菜獨立列出，核心菜式維持雙數<br><b>✓</b> 核心預設至少一雞一魚，另有一款單尾排最尾<br><b>✓</b> 避免主要食材及重複烹調方式<br><b>✓</b> 甜品贈送，時價及非甜品 $0 排除<br><b>✓</b> 按人數計算份量與每道總價</p><p class="hint" style="margin-top:18px!important">備註：宴會總人數 7 位或以下「農圃兩小碟」，總人數 8 位或以上「農圃三小碟」（價格待餐廳確認）；三款整魚（杉斑／東星斑／老虎斑）統一按 HK$75／兩計價，依人數設定建議魚重，可由職員調整。</p></aside>
-<section class="mainpanel"><div class="toolbar"><div class="switch" role="group" aria-label="顯示模式"><button id="customerBtn" class="active" aria-pressed="true">客人模式</button><button id="staffBtn" aria-pressed="false">內部職員模式</button></div><div class="actions"><button class="btn primary" id="downloadPdf">↓ 下載 A4 PDF（推薦）</button><button class="btn" id="print">▤ 瀏覽器列印</button><button class="btn" id="export">↓ 匯出 JSON</button></div></div><div id="formalOuter" class="formal-preview-outer"><article class="formal-menu" aria-label="農圃飯店正式宴席菜譜"><span class="corner tl"><svg viewBox="0 0 90 90" aria-hidden="true"><path d="M8 82V8H82 M19 82V19H82 M32 82V32H82 M44 82V44H82 M8 56H56V8 M19 68H68V19 M32 80H80V32" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linejoin="miter"/></svg></span><span class="corner tr"><svg viewBox="0 0 90 90" aria-hidden="true"><path d="M8 82V8H82 M19 82V19H82 M32 82V32H82 M44 82V44H82 M8 56H56V8 M19 68H68V19 M32 80H80V32" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linejoin="miter"/></svg></span><span class="corner bl"><svg viewBox="0 0 90 90" aria-hidden="true"><path d="M8 82V8H82 M19 82V19H82 M32 82V32H82 M44 82V44H82 M8 56H56V8 M19 68H68V19 M32 80H80V32" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linejoin="miter"/></svg></span><span class="corner br"><svg viewBox="0 0 90 90" aria-hidden="true"><path d="M8 82V8H82 M19 82V19H82 M32 82V32H82 M44 82V44H82 M8 56H56V8 M19 68H68V19 M32 80H80V32" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linejoin="miter"/></svg></span><div class="formal-watermark" aria-hidden="true">農<br>圃</div><div class="formal-content"><div id="formalRecipient" class="formal-recipient"></div><div id="formalDate" class="formal-date"></div><div class="formal-title">菜譜</div><div id="formalDishes" class="formal-dishes"></div><div id="formalTotal" class="formal-total"></div><p class="formal-note">免茶介、小食、另收加一服務費</p><div class="formal-contact"><b>農圃飯店 · FARM HOUSE RESTAURANT</b><div>香港銅鑼灣新寧道8號中國太平大廈一期一樓</div><div>Tel. 2881 1331　 WhatsApp 5428 6056</div></div></div></article></div><div id="optionHeader" class="option-header"><div><strong>三款宴席提案</strong><small>客人可以逐份預覽；最終由職員確認選擇。</small></div><div id="optionTabs" class="option-tabs"></div></div><div id="choiceBar" class="choice-bar" hidden></div><div id="budgetWarning" class="budget-alert" role="alert" aria-live="polite" hidden></div><div class="staffbar" id="staffbar" hidden><p>職員編輯 · 直接在下方正式菜譜修改菜名、數量、單價、份量或更換菜式；客人列印版不顯示編輯欄位</p><button class="btn gold" id="addDish">＋ 新增菜式</button></div><div class="menu-head"><div class="ornament">✦ ◇ ✦</div><h2>農圃精選宴席</h2><div class="english">CURATED CANTONESE BANQUET</div><div class="meta" id="menumeta"></div><div class="sep"></div></div><div id="menulist"></div><div class="alerts" id="alerts" hidden></div><div id="customerbill" class="customerbill" aria-label="菜單收費明細"></div><div class="footer"><p>免茶介、小食、另收加一服務費</p><div style="color:#b49d7b;font:10px Georgia,serif;letter-spacing:3px;margin-top:10px">FARM HOUSE RESTAURANT</div></div><div class="stats" id="stats"></div></section></div></main></div>
+<section class="mainpanel"><div class="toolbar"><div class="switch" role="group" aria-label="顯示模式"><button id="customerBtn" class="active" aria-pressed="true">客人模式</button><button id="staffBtn" aria-pressed="false">內部職員模式</button></div><div class="actions"><button class="btn primary" id="downloadPdf">↓ 下載 A4 PDF（推薦）</button><button class="btn" id="export">↓ 匯出 JSON</button></div></div><div id="formalOuter" class="formal-preview-outer"><article class="formal-menu" aria-label="農圃飯店正式宴席菜譜"><span class="corner tl"><svg viewBox="0 0 90 90" aria-hidden="true"><path d="M8 82V8H82 M19 82V19H82 M32 82V32H82 M44 82V44H82 M8 56H56V8 M19 68H68V19 M32 80H80V32" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linejoin="miter"/></svg></span><span class="corner tr"><svg viewBox="0 0 90 90" aria-hidden="true"><path d="M8 82V8H82 M19 82V19H82 M32 82V32H82 M44 82V44H82 M8 56H56V8 M19 68H68V19 M32 80H80V32" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linejoin="miter"/></svg></span><span class="corner bl"><svg viewBox="0 0 90 90" aria-hidden="true"><path d="M8 82V8H82 M19 82V19H82 M32 82V32H82 M44 82V44H82 M8 56H56V8 M19 68H68V19 M32 80H80V32" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linejoin="miter"/></svg></span><span class="corner br"><svg viewBox="0 0 90 90" aria-hidden="true"><path d="M8 82V8H82 M19 82V19H82 M32 82V32H82 M44 82V44H82 M8 56H56V8 M19 68H68V19 M32 80H80V32" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linejoin="miter"/></svg></span><div class="formal-watermark" aria-hidden="true">農<br>圃</div><div class="formal-content"><div id="formalRecipient" class="formal-recipient"></div><div id="formalDate" class="formal-date"></div><div class="formal-title">菜譜</div><div id="formalDishes" class="formal-dishes"></div><div id="formalTotal" class="formal-total"></div><p class="formal-note">免茶介、小食、另收加一服務費</p><div class="formal-contact"><b>農圃飯店 · FARM HOUSE RESTAURANT</b><div>香港銅鑼灣新寧道8號中國太平大廈一期一樓</div><div>Tel. 2881 1331　 WhatsApp 5428 6056</div></div></div></article></div><div id="optionHeader" class="option-header"><div><strong>三款宴席提案</strong><small>客人可以逐份預覽；最終由職員確認選擇。</small></div><div id="optionTabs" class="option-tabs"></div></div><div id="choiceBar" class="choice-bar" hidden></div><div id="budgetWarning" class="budget-alert" role="alert" aria-live="polite" hidden></div><div class="staffbar" id="staffbar" hidden><p>職員編輯 · 直接在下方正式菜譜修改菜名、數量、單價、份量或更換菜式；客人列印版不顯示編輯欄位</p><button class="btn gold" id="addDish">＋ 新增菜式</button></div><div class="menu-head"><div class="ornament">✦ ◇ ✦</div><h2>農圃精選宴席</h2><div class="english">CURATED CANTONESE BANQUET</div><div class="meta" id="menumeta"></div><div class="sep"></div></div><div id="menulist"></div><div class="alerts" id="alerts" hidden></div><div id="customerbill" class="customerbill" aria-label="菜單收費明細"></div><div class="footer"><p>免茶介、小食、另收加一服務費</p><div style="color:#b49d7b;font:10px Georgia,serif;letter-spacing:3px;margin-top:10px">FARM HOUSE RESTAURANT</div></div><div class="stats" id="stats"></div></section></div></main></div>
 <div id="printClone" class="print-clone" aria-hidden="true"></div><dialog id="dishDialog"><div class="modalhead"><h2 id="dishDialogTitle">新增菜式</h2><button class="iconbtn" id="closeDialog">✕</button></div><div class="modalbody"><div class="entry-tabs"><button type="button" class="entry-tab active" id="databaseTab">資料庫菜式</button><button type="button" class="entry-tab" id="customTab">＋ 自訂菜式（Free text）</button></div><div id="databaseEntry"><input id="dishSearch" class="search" placeholder="搜尋菜名、食材或類型…"><div class="field"><label>加入哪個部分？</label><select id="addSection" class="search" style="margin-bottom:5px"><option value="核心">核心菜式</option><option value="前菜">前菜</option><option value="甜品">甜品</option></select></div><div id="catalog"></div></div><form id="customEntry" hidden><p class="custom-tip">自訂菜只會加入目前的方案，不會改動原始菜式資料庫。價錢為每單位價格；數量必須是正整數。</p><div class="custom-grid"><label>菜式名稱 *<input id="customName" required maxlength="100" placeholder="例如：薑蔥蒸東星斑"></label><label>菜式類型 *<select id="customType"><option value="其他">其他</option><option value="雞">雞</option><option value="魚類">魚類／原條魚</option><option value="海鮮">海鮮</option><option value="牛肉">牛肉</option><option value="豬肉">豬肉</option><option value="單尾">單尾（飯／麵）</option><option value="湯品">湯品</option><option value="甜品">甜品</option></select></label><label>單價 HK$ *<input id="customPrice" type="number" required min="0" step="0.01" value="0"></label><label>單位 *<input id="customUnit" required maxlength="20" value="例" placeholder="例／位／隻／碟／兩"></label><label>數量 *<input id="customQuantity" type="number" required min="1" step="1" inputmode="numeric" value="1"></label><label>份量規格 *<input id="customSpec" required maxlength="100" value="例牌" placeholder="例如：例半／2斤4兩／每席一份"></label><label>份量倍率（選填）<input id="customMultiplier" type="number" min="0.5" step="0.5" value="1"></label></div><p id="customError" class="custom-error" role="alert"></p><button type="submit" class="btn primary wide">確認新增／更換自訂菜式</button></form></div><div class="modalbottom"><button class="btn" id="cancelDialog">取消</button></div></dialog><div id="toast" class="toast" role="status" aria-live="polite"></div>
 <script>
 'use strict';
@@ -377,7 +377,7 @@ const sum=subtotal(menu),target=budgetTarget(),delta=sum-target,issues=menuCheck
 }
 function showToast(s){$('toast').textContent=s;$('toast').classList.add('show');clearTimeout(showToast.timer);showToast.timer=setTimeout(()=>$('toast').classList.remove('show'),3800)}
 function setGuests(g){const n=Number(g);if(!Number.isInteger(n)||n<1||n>120){$('guestnum').value=guests;showToast('用餐人數只可以是 1 至 120 的整數。');return}guests=n;ignoredBudgetAlerts=[null,null,null];menus.forEach((m,i)=>{m.forEach(item=>{const d=getD(item);if(d&&!item.customDish){item.quantity=baseQuantity(d);item.multiplier=portionRate(d);item.spec=defaultSpec(d)}});m=m.filter(x=>x.section!=='前菜');m.unshift(makeItem(starterDish(),'前菜'));menus[i]=coreSorted(m)});menu=menus[activeOption];confirmedOption=null;render();showToast('已更新為 '+banquetLabel()+'，三個方案的前菜及份量均已重新計算。')}
-$('decrease').onclick=()=>setGuests(guests-1);$('increase').onclick=()=>setGuests(guests+1);$('guestnum').addEventListener('change',e=>setGuests(e.target.value));$('preferences').addEventListener('click',e=>{const b=e.target.closest('[data-pref]');if(!b)return;const key=b.dataset.pref;preferences[key]=preferences[key]===0?1:preferences[key]===1?-1:0;renderPreferences();showToast('已更新「'+key+'」偏好；按「一次生成三份菜單」套用。')});$('budget').addEventListener('input',()=>{const b=Number($('budget').value);if(!Number.isFinite(b)||b<0)return;render()});$('generate').onclick=generate;$('optionTabs').addEventListener('click',e=>{const b=e.target.closest('[data-option]');if(b)switchOption(Number(b.dataset.option))});$('guestName').addEventListener('input',renderFormal);$('eventDate').addEventListener('change',renderFormal);$('customerBtn').onclick=()=>{view='customer';render()};$('staffBtn').onclick=()=>{view='staff';render()};$('print').onclick=()=>{renderFormal();window.print()};
+$('decrease').onclick=()=>setGuests(guests-1);$('increase').onclick=()=>setGuests(guests+1);$('guestnum').addEventListener('change',e=>setGuests(e.target.value));$('preferences').addEventListener('click',e=>{const b=e.target.closest('[data-pref]');if(!b)return;const key=b.dataset.pref;preferences[key]=preferences[key]===0?1:preferences[key]===1?-1:0;renderPreferences();showToast('已更新「'+key+'」偏好；按「一次生成三份菜單」套用。')});$('budget').addEventListener('input',()=>{const b=Number($('budget').value);if(!Number.isFinite(b)||b<0)return;render()});$('generate').onclick=generate;$('optionTabs').addEventListener('click',e=>{const b=e.target.closest('[data-option]');if(b)switchOption(Number(b.dataset.option))});$('guestName').addEventListener('input',renderFormal);$('eventDate').addEventListener('change',renderFormal);$('customerBtn').onclick=()=>{view='customer';render()};$('staffBtn').onclick=()=>{view='staff';render()};
 $('export').onclick=()=>{const payload={restaurant:'Farm House Restaurant（農圃飯店）',confirmedOption:confirmedOption===null?null:['A','B','C'][confirmedOption],activeOption:['A','B','C'][activeOption],proposals:menus.map((m,i)=>({option:['A','B','C'][i],confirmed:i===confirmedOption,subtotal:subtotal(m),warnings:menuCheck(m),items:m.map(x=>({...x,dish:getD(x),lineTotal:getAmount(x)}))})),tableCount:tableCount(),guestName:$('guestName').value,eventDate:$('eventDate').value,guests,referenceBudget:Number($('budget').value)||0,targetBudget:budgetTarget(),alertLimit:budgetAlertLimit(),ignoredBudgetAlerts:menus.map((m,i)=>alertIgnored(m,i)),subtotal:subtotal(menu),serviceCharge:Math.round(subtotal(menu)*10)/100,total:Math.round(subtotal(menu)*110)/100,serviceChargeExcluded:false,footnote:'免茶介、小食、另收加一服務費',items:menu.map(x=>({...x,dish:getD(x),lineTotal:getAmount(x)})),warnings:menuCheck(menu)};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json;charset=utf-8'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='farm-house-menu.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
 // V10: directly edit the guest-style parchment menu in staff mode.
 function updateInlineEntry(input){
@@ -451,7 +451,8 @@ $('catalog').onclick=e=>{let b=e.target.closest('[data-add]');if(!b)return;const
 // 首頁直接生成可用的示範菜單。
 renderPreferences();generate();
 
-/* V16: Direct, driver-independent A4 PDF. Rasterize one complete page at 300 dpi,
+/* V17: Adaptive typesetting with fixed A4 geometry.
+   Based on V16 direct, driver-independent A4 PDF. Rasterize one complete page at 300 dpi,
    then embed it as one JPEG stream inside a standards-compliant, single-page PDF.
    No CDN, no backend, no browser print layout/margins. */
 function downloadA4PDF(){
@@ -484,40 +485,55 @@ function downloadA4PDF(){
   if(part)pieces.push(part);
   return pieces;
  }
+ // V17: content-aware A4 typography. Paper dimensions/border/footer remain fixed;
+ // only dish lines and spacing respond to the length and number of dishes.
  const rawName=$('guestName').value.trim()||'貴賓';
- const date=$('eventDate').value;
- const bits=date.split('-');
+ const bits=$('eventDate').value.split('-');
  const dateText=bits.length===3?`${Number(bits[0])} 年 ${Number(bits[1])} 月 ${Number(bits[2])} 日`:'宴席日期待定';
  const rows=menu.map(x=>getD(x)?.name).filter(Boolean);
- // Price display: total before the 10% service fee, as in the customer view.
  const amount=Math.round(subtotal(menu)*100)/100;
  const totalText=`${banquetLabel()}　HK$${amount.toLocaleString('en-HK',{maximumFractionDigits:2})}`;
- let nameFont=63;while(nameFont>38&&wrapped(rawName,mm(148),nameFont,false).length>1)nameFont-=3;
- const nameLines=wrapped(rawName,mm(150),nameFont,false);
- let y=mm(41);for(const t of nameLines){text(t,y/k,nameFont,false);y+=nameFont*1.5}
- text(dateText, (y+mm(9))/k,61,true);text('菜譜',(y+mm(25))/k,66,true);
- line(83,(y+mm(35))/k,127,(y+mm(35))/k,.35);
- const areaStart=(y+mm(45))/k;const areaEnd=231;
- const maxWidth=mm(158);
- let dishSize=63;
- function makeLines(sz){return rows.flatMap(r=>wrapped(r,maxWidth,sz,true).map(z=>z))}
- let lines=makeLines(dishSize);
- while(dishSize>30 && lines.length * dishSize*1.53 > mm(areaEnd-areaStart)){
-   dishSize-=2;lines=makeLines(dishSize);
+ // Larger, readable heading with a fixed visual hierarchy, regardless of dish count.
+ let guestFont=85;
+ while(guestFont>50&&wrapped(rawName,mm(154),guestFont,false).length>1)guestFont-=3;
+ const guestLines=wrapped(rawName,mm(154),guestFont,false);
+ const guestHeight=guestLines.length*mm(8.4);
+ const guestStart=mm(38)-(guestHeight-mm(8.4))/2;
+ guestLines.forEach((t,i)=>text(t,(guestStart+i*mm(8.4))/k,guestFont,false));
+ text(dateText,57+(guestLines.length-1)*3,76,false);
+ text('菜譜',77+(guestLines.length-1)*3,86,true);
+ line(79,89+(guestLines.length-1)*3,131,89+(guestLines.length-1)*3,.45);
+ const areaStart=99+(guestLines.length-1)*3,areaEnd=227;
+ const maxWidth=mm(163),avail=mm(areaEnd-areaStart);
+ // Start from an attractive ~24pt size. Reduce line spacing before reducing type.
+ // All measurements use the *same* canvas used to make the actual PDF.
+ let best=null;
+ for(let font=98;font>=42;font-=2){
+   const groups=rows.map(r=>wrapped(r,maxWidth,font,true));
+   const count=groups.reduce((n,g)=>n+g.length,0);
+   const intra=font*1.22;
+   const minGap=mm(rows.length>17?1.0:2.0);
+   const minHeight=count*intra+Math.max(0,rows.length-1)*minGap;
+   if(minHeight<=avail){best={font,groups,count,intra,minGap};break;}
  }
- const contentHeight=lines.length*dishSize*1.45;
- const rowGap=Math.min(mm(4.5), Math.max(0,(mm(areaEnd-areaStart)-contentHeight)/Math.max(1,lines.length-1)));
- const step=dishSize*1.45+rowGap;
- const actualHeight=lines.length*dishSize*1.45 + (lines.length-1)*rowGap;
- let lineY=mm(areaStart)+Math.max(0,(mm(areaEnd-areaStart)-actualHeight)/2)+dishSize*.72;
- for(const t of lines){text(t,lineY/k,dishSize,true);lineY+=step}
- // Reserved independent footer area—no layout collision with dish list.
- text(totalText,246,55,true);
- text('免茶介、小食、另收加一服務費',257,43,true);
- line(55,266,155,266,.3);
- text('農圃飯店 · FARM HOUSE RESTAURANT',272.0,31,true,'#5e481f',uiFont);
- text('香港銅鑼灣新寧道8號中國太平大廈一期一樓',278.2,27,false,'#5e481f',uiFont);
- text('Tel. 2881 1331     WhatsApp 5428 6056',283,26,false,'#5e481f',uiFont);
+ if(!best){const font=40;const groups=rows.map(r=>wrapped(r,maxWidth,font,true));best={font,groups,count:groups.reduce((n,g)=>n+g.length,0),intra:font*1.16,minGap:mm(.5)};}
+ const {font,groups,count,intra,minGap}=best;
+ const gapCap=mm(rows.length<=10?7.0:rows.length<=16?4.0:2.5);
+ const excess=avail-count*intra;
+ const gap=rows.length>1?Math.max(0,Math.min(gapCap,excess/(rows.length-1))):0;
+ const height=count*intra+Math.max(0,rows.length-1)*gap;
+ let cy=mm(areaStart)+(avail-height)/2+intra/2;
+ groups.forEach((group,i)=>{
+   group.forEach(part=>{text(part,cy/k,font,true);cy+=intra;});
+   if(i<groups.length-1)cy+=gap;
+ });
+ // Fixed, reserved footer zone: no dish count can move the contact details.
+ text(totalText,242,77,true);
+ text('免茶介、小食、另收加一服務費',253,56,true);
+ line(53,263,157,263,.35);
+ text('農圃飯店 · FARM HOUSE RESTAURANT',270,43,true,'#5e481f',uiFont);
+ text('香港銅鑼灣新寧道8號中國太平大廈一期一樓',276.6,39,false,'#5e481f',uiFont);
+ text('Tel. 2881 1331     WhatsApp 5428 6056',283,37,false,'#5e481f',uiFont);
  const jpeg=cv.toDataURL('image/jpeg',.94).split(',')[1];
  const binary=atob(jpeg);const jpg=new Uint8Array(binary.length);
  for(let i=0;i<binary.length;i++)jpg[i]=binary.charCodeAt(i);
@@ -540,6 +556,6 @@ function downloadA4PDF(){
  const link=document.createElement('a');link.href=url;link.download=`FarmHouse_Menu_${['A','B','C'][activeOption]}_A4.pdf`;
  document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
 }
-$('downloadPdf').addEventListener('click',()=>{try{downloadA4PDF()}catch(e){console.error(e);toast('PDF 下載失敗，請使用瀏覽器列印或重試。')}});
+$('downloadPdf').addEventListener('click',()=>{try{downloadA4PDF()}catch(e){console.error(e);toast('PDF 下載失敗，請重試或使用 Chrome 開啟。')}});
 
 </script></body></html>
